@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rattle-learn"
+version = "0.1.0"
+description = "Contract-first thinking lessons and quiz, inspired by Anthropic Rattle"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+rattle-learn = "rattle_learn.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rattle_learn*"]
+
+[tool.setuptools.package-data]
+rattle_learn = ["data/*.json"]

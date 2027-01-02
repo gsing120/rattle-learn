@@ -22,6 +22,11 @@ class TestBank(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_bank({"questions": [{"question": "x", "choices": ["a", "b"], "answer": 5, "explanation": "y"}]})
 
+    def test_validate_rejects_boolean_answers(self):
+        for answer in (True, False):
+            with self.assertRaises(ValueError):
+                validate_bank({"questions": [dict(BANK[0], answer=answer)]})
+
 
 class TestSelectAndGrade(unittest.TestCase):
     def test_limit_and_seed_deterministic(self):

@@ -24,6 +24,8 @@ def validate_bank(data) -> list[dict]:
                 raise ValueError(f"question {i} missing '{field}'")
         if not isinstance(q["choices"], list) or len(q["choices"]) < 2:
             raise ValueError(f"question {i} needs at least 2 choices")
+        if isinstance(q["answer"], bool):
+            raise ValueError(f"question {i} answer must be an integer index")
         if not isinstance(q["answer"], int) or not 0 <= q["answer"] < len(q["choices"]):
             raise ValueError(f"question {i} answer index out of range")
     return questions
